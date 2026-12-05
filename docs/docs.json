@@ -1,0 +1,57 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "glassen",
+  "colors": {
+    "primary": "#737373",
+    "light": "#525252",
+    "dark": "#d4d4d4"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start",
+        "pages": [
+          "index",
+          "quickstart",
+          "react"
+        ]
+      },
+      {
+        "group": "Compose",
+        "pages": [
+          "sources",
+          "shapes",
+          "surfaces",
+          "nested"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "api",
+          "performance",
+          "porting",
+          "agents"
+        ]
+      }
+    ]
+  },
+  "navbar": {},
+  "footer": {
+    "socials": {
+      "github": "https://github.com/OutThisLife/glassen"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "redirects": []
+}
