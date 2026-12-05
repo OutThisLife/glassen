@@ -12,6 +12,8 @@
 # A command already inside a slot (GOOP_IN_SLOT=1) runs directly so slotted scripts can nest.
 #   sh scripts/slot.sh <command> [argument…]
 set -u
+# Build slots coordinate this Mac; other hosts use Cargo's native job limit.
+[ "$(uname -s)" = Darwin ] || exec "$@"
 [ "${GOOP_IN_SLOT:-}" = 1 ] && exec "$@"
 slots="$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || echo /tmp/)goop-build-slots"
 mkdir -p "$slots"
