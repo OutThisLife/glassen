@@ -1,5 +1,7 @@
 # glassen
 
+![A recursive glass cube refracting waving neon lines into prismatic fringes](https://raw.githubusercontent.com/OutThisLife/glassen/main/docs/images/prismatic.jpg)
+
 Elastic glass lenses with Rust motion and WebGL 2 optics. Pull the glass, move it over stationary
 content, share a surface between instances, or render nested lenses. React is optional.
 

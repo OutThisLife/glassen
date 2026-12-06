@@ -2,10 +2,12 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "glassen",
+  "description": "Elastic glass lenses with Rust motion, WebGL 2 optics and optional React adapters.",
+  "favicon": "/favicon.png",
   "colors": {
-    "primary": "#737373",
-    "light": "#525252",
-    "dark": "#d4d4d4"
+    "primary": "#7b4dde",
+    "light": "#b794ff",
+    "dark": "#6a3fd0"
   },
   "navigation": {
     "groups": [
@@ -41,6 +43,12 @@
     "primary": {
       "type": "github",
       "href": "https://github.com/OutThisLife/glassen"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "og:image": "https://glassen.mintlify.site/images/og.jpg",
+      "twitter:card": "summary_large_image"
     }
   },
   "footer": {
