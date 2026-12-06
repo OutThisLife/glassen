@@ -37,7 +37,12 @@
       }
     ]
   },
-  "navbar": {},
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/OutThisLife/glassen"
+    }
+  },
   "footer": {
     "socials": {
       "github": "https://github.com/OutThisLife/glassen"
