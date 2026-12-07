@@ -13,6 +13,7 @@ Glassen exports factories and optional adapters. Each mount owns its rendering r
 | `glassen` | `createGlass`, `createGlassSurface`, `glassDefaults`, `initGlass`, `createPathShape`, `createMaskShape` |
 | `glassen/react` | `Glass`, `GlassSurface`, `GlassContent` |
 | `glassen/dom` | `createDOMSource` |
+| `glassen/html` | `createHTMLSource`, `htmlInCanvas` |
 | `glassen/crt` | `createCRTSource` |
 | `glassen/nested` | `createNestedOrbScene`, `initNestedGlass` |
 | `glassen/nested/react` | `NestedOrbs` |
@@ -40,7 +41,7 @@ Pass these to `createGlass(canvas, options)`, `surface.add(element, options)` or
 
 `await glassDefaults(dark = false)` returns the appearance's `refraction`, `dispersion`, `shadow`, `highlights` and CSS `background` string from Rust. Do not duplicate those defaults in a host adapter.
 
-`createGlass` resolves to a mount with `update` and `destroy`. `createGlassSurface` resolves to a surface with `add`, `addContent`, `stats` and `destroy`. `addContent` accepts `source` and `appearance`. Updates merge into existing options. Destroy methods are idempotent.
+`createGlass` resolves to a mount with `update` and `destroy`. `createGlassSurface` resolves to a surface with `add`, `addContent`, `stats`, `canvas` and `destroy`. `addContent` accepts `source` and `appearance`. Updates merge into existing options. Destroy methods are idempotent.
 
 ## Source frame
 
@@ -56,6 +57,20 @@ const source = createDOMSource(element, { live: false, onError: console.error })
 ```
 
 DOM capture observes mutations, resize, image loads and fonts. Canvas pixel writes and CSS-only animation do not produce DOM mutations. Prefer a canvas/GPU source for animation. Captured DOM should still have accessible original content.
+
+## HTML in canvas
+
+```js
+import { createDOMSource } from 'glassen/dom'
+import { createHTMLSource, htmlInCanvas } from 'glassen/html'
+// <canvas id="surface"><div id="live">…</div></canvas>, plus a #slot element on the page
+const source = htmlInCanvas
+  ? createHTMLSource(live, { slot, onError: console.error })
+  : createDOMSource(live, { live: true })
+surface.addContent(slot, { source })
+```
+
+Chrome and Edge 157 and later paint the element straight into the glass texture (the HTML-in-Canvas API). CSS animation, video, canvas and form input stay live without snapshots. The element must be a child of the canvas that draws it; the adapter marks the canvas `content="drawable"` and the element `drawable`. `slot` is where the content sits on the page. The element's hit testing and accessibility bounds follow it, so controls in surface content stay clickable and its text stays selectable. Lens content painted this way is not hit-tested, because the lens takes the pointer. Other browsers need the `createDOMSource` fallback. HTML-in-Canvas ships in one engine and may still change.
 
 ## ASCII sources
 

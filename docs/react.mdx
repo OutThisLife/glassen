@@ -26,6 +26,8 @@ export function Example() {
 
 Children are captured with `modern-screenshot`. DOM mutations, size changes and font loads invalidate the snapshot. This does not capture arbitrary content behind the component. Use an explicit [source](/sources) for canvas animation or GPU content; `liveChildren` requests repeated DOM captures and can be expensive.
 
+In Chrome and Edge 157 and later, children are painted live by the browser with [HTML-in-Canvas](/api#html-in-canvas) instead: CSS animation, video and input stay current without snapshots, and `GlassContent` children stay clickable. A lens takes the pointer for stretching, so `Glass` children that contain buttons, links, inputs or editable text keep the snapshot, where those controls still work. `capture` overrides the choice: `'auto'` (default), `'html'` or `'snapshot'`. HTML-in-Canvas needs `react-dom`.
+
 ## Stationary content, moving glass
 
 ```jsx

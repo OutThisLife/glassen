@@ -24,7 +24,7 @@ export interface OrbOptions {
 export interface OrbStats {instances:number;visible:number;drawCalls:number;sceneDrawCalls:number;backdropCopies:number;uploads:number;frames:number;cpuMs:number;intervalMs:number;textureBytes:number}
 export interface OrbMount {update(options:OrbOptions):void;destroy():void}
 export type OrbContentOptions = Pick<OrbOptions,'source'|'appearance'>
-export interface OrbSurfaceMount {add(element:HTMLElement,options?:OrbOptions):OrbMount;addContent(element:HTMLElement,options?:OrbContentOptions):OrbMount;stats:OrbStats;destroy():void}
+export interface OrbSurfaceMount {add(element:HTMLElement,options?:OrbOptions):OrbMount;addContent(element:HTMLElement,options?:OrbContentOptions):OrbMount;stats:OrbStats;readonly canvas:HTMLCanvasElement;destroy():void}
 export function createOrb(canvas:HTMLCanvasElement,options?:OrbOptions):Promise<OrbMount>
 export function createOrbSurface(canvas:HTMLCanvasElement,options?:{onError?:(error:Error)=>void}):Promise<OrbSurfaceMount>
 export function createHomepageCatSource(options?:{src?:string;mood?:string;scale?:number;palette?:Record<string,string>|null;onError?:(error:Error)=>void}):OrbSource&{update(options:{mood?:string;scale?:number;palette?:Record<string,string>|null}):void;destroy():void}

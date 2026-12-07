@@ -1,3 +1,6 @@
+/** Lens content that takes its own pointer input instead of stretching the glass. */
+export const controls='button,input,select,textarea,a,[contenteditable]'
+
 /** Pointer coordinates stay in the DOM slot; the Rust spring owns deformation. */
 export function attachInput(element, entry, clock, reduced, wake, bounds=()=>element.getBoundingClientRect()) {
     const abort=new AbortController(), {signal}=abort
@@ -12,7 +15,7 @@ export function attachInput(element, entry, clock, reduced, wake, bounds=()=>ele
         wake()
     }
     element.addEventListener('pointerdown',e=>{
-        if(entry.options.interactive===false || e.button!==0 || !e.isPrimary || pointer || e.target.closest('button,input,select,textarea,a,[contenteditable]'))return
+        if(entry.options.interactive===false || e.button!==0 || !e.isPrimary || pointer || e.target.closest(controls))return
         const r=bounds()
         if(!entry.orb.hit(clock(),e.clientX-r.left-(r.width-entry.size)/2,e.clientY-r.top-(r.height-entry.size)/2,entry.size,reduced.matches))return
         const move=e.metaKey?entry.options.onMove:undefined

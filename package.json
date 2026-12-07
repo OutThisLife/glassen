@@ -17,7 +17,8 @@
   },
   "peerDependencies": {
     "crt-shader": ">=1.1.0",
-    "react": ">=18"
+    "react": ">=18",
+    "react-dom": ">=18"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",
@@ -48,6 +49,10 @@
     "./dom": {
       "types": "./www/goo/orb-dom.d.ts",
       "import": "./dist/dom.js"
+    },
+    "./html": {
+      "types": "./www/goo/orb-html.d.ts",
+      "import": "./dist/html.js"
     },
     "./nested": {
       "types": "./www/goo/orb/nested.d.ts",
@@ -99,6 +104,9 @@
       "optional": true
     },
     "crt-shader": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },

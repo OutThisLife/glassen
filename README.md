@@ -27,6 +27,7 @@ export function Example() {
 ```
 
 Children use the DOM snapshot adapter (`modern-screenshot`); mutations invalidate the snapshot.
+Chrome and Edge 157+ paint them live with HTML-in-Canvas instead; `capture` picks the mode.
 Use an explicit canvas or GPU source for animation. A lens does not automatically capture the
 page behind it. `GlassSurface` shares one context/clock; `GlassContent` places stationary source
 content on that surface, and sibling `Glass` lenses refract it. Command-drag moves; ordinary drag
@@ -117,6 +118,7 @@ color and lifetime contracts.
 | `glassen` | `createGlass`, `createGlassSurface`, `glassDefaults`, `createPathShape`, `createMaskShape`; no React |
 | `glassen/react` | `Glass`, `GlassSurface`, `GlassContent` |
 | `glassen/dom` | `createDOMSource` for explicit DOM capture |
+| `glassen/html` | `createHTMLSource`: live DOM painted by the browser (HTML-in-Canvas) |
 | `glassen/crt` | Optional `createCRTSource` decorator |
 | `glassen/nested` | Nested scene and independent Rapier simulation |
 | `glassen/nested/react` | `NestedOrbs` |

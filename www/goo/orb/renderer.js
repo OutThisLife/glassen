@@ -196,7 +196,7 @@ export async function createOrbSurface(canvas, { onError=console.error, standalo
         lost=false;wake()
     },{signal})
     return {
-        stats,
+        stats,canvas,
         addContent(element,options={}) {
             if(disposed)throw new Error('This glass surface has been disposed.')
             const entry={element,options,look:[0,0]}

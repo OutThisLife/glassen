@@ -9,7 +9,7 @@ Read the package README and PORTING.md before implementing a host. Public docs: 
 
 - Use `glassen` factories or `glassen/react` components. Multiple lenses share `createGlassSurface` or `GlassSurface`.
 - Load `glassen/style.css`. Initialize `glassen/wasm/goo_core_bg.wasm` through `initGlass` when the bundler relocates assets; Vite supports the `?url` import suffix. Mount only in a browser lifecycle hook.
-- Supply pixels explicitly. Children use DOM snapshots; a lens does not capture the underlying page. Animated sources use canvas sampling or a context-local GPU renderer.
+- Supply pixels explicitly. Children are painted live with HTML-in-Canvas where the browser supports it (`capture`, `glassen/html`) and use DOM snapshots elsewhere; a lens does not capture the underlying page. Animated sources use canvas sampling or a context-local GPU renderer.
 - Rust owns motion, geometry and appearance. Hosts own pixels, input, clocks and drawing. Do not duplicate core policy or generated layouts.
 - Reuse sources and shapes. Change source versions when pixels change; use the same WebGL context for GPU chains. Texture RGB is display-encoded and premultiplied; GPU UVs start at the bottom left.
 - `createCRTSource` from `glassen/crt` requires crt-shader 1.1.0+. CRT runs beneath the glass and outputs opaque black-matte RGB.

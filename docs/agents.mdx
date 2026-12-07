@@ -12,7 +12,7 @@ npx skills add OutThisLife/glassen
 
 1. Choose `glassen` for vanilla rendering or `glassen/react` for components. Use one `GlassSurface` or `createGlassSurface` for multiple lenses.
 2. Load `glassen/style.css`, size the surface/slots and initialize the exported WASM URL when the bundler relocates it.
-3. Choose explicit source pixels. React children use DOM snapshots; glass does not automatically capture the page beneath it.
+3. Choose explicit source pixels. React children use HTML-in-Canvas where supported and DOM snapshots elsewhere; glass does not automatically capture the page beneath it.
 4. Keep motion and geometry in the Rust core. Host adapters supply input, clocks, pixels and draw calls.
 5. Keep source identity/version stable until pixels change. Allocate GPU resources per context and dispose them at the owning layer.
 6. Preserve color and orientation. Glassen consumes premultiplied display-encoded RGBA; GPU textures use bottom-left coordinates.
