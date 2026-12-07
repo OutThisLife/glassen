@@ -73,7 +73,7 @@
     "./style.css": "./dist/style.css",
     "./wasm/*.wasm": "./dist/*.wasm"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Elastic glass lenses with Rust motion, WebGL 2 optics and optional React adapters.",
   "license": "MIT",
   "sideEffects": [
