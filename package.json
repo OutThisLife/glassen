@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node scripts/build-web.mjs",
     "dev": "npm run build && python3 -m http.server 8775 --bind 127.0.0.1",
-    "wasm": "sh scripts/slot.sh sh scripts/build-wasm.sh",
+    "wasm": "sh scripts/build-wasm.sh",
     "check": "sh scripts/check.sh",
     "build:package": "node scripts/build-package.mjs",
     "prepack": "npm run build:package",

@@ -2,7 +2,7 @@
 
 Rust owns geometry and motion in `crates/glass-core`. Web adapters own input, rendering and resource cleanup in `www/goo`; `src` exposes the package entry points. Keep the equations in the shared shader and generate the browser copy with `scripts/gen-shader.py`.
 
-Run `npm ci`, then `npm run check`, `npm run test:web` and `npm run verify:package`. The package check installs the archive in a clean project and exercises rendering, source updates, context restoration and disposal in Chrome. It requires Chrome; CI installs it with Playwright. `npm run check` requires Rust 1.100 or newer. Use `scripts/slot.sh` for local Rust commands to share this Mac's build budget.
+Run `npm ci`, then `npm run check`, `npm run test:web` and `npm run verify:package`. The package check installs the archive in a clean project and exercises rendering, source updates, context restoration and disposal in Chrome. It requires Chrome; CI installs it with Playwright. `npm run check` requires Rust 1.100 or newer.
 
 For documentation, edit `docs/` and the runnable example in `examples/docs.js`. Run `npm run build:docs -- docs/snippets`, then `mint validate` and `mint broken-links` in `docs/`. The generated previews use the package exports. Mintlify supplies `/llms.txt` and `/llms-full.txt` from the published pages.
 

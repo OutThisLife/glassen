@@ -8,7 +8,7 @@ Use factories and source/backend adapters, with side effects at the edges. Reuse
 Rust layouts generate web/Swift layouts. Never hand-edit generated bindings or duplicate their offsets.
 The Goop native integration remains separate from the standalone Rust/web engine.
 
-Run compiles through `scripts/slot.sh`. `npm run check` checks the focused numerical contracts
+`npm run check` checks the focused numerical contracts
 and generated files. Use `npm run wasm` only for core changes; `npm run build` bundles the web demos.
 Do not run broad checks or ship during visual iteration. Verify actual visible playback before claiming FPS.
 Keep the original Goop checkout, Downloads recordings and unrelated processes intact.
